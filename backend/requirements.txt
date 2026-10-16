@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+google-generativeai
+youtube-transcript-api
+yt-dlp
+sqlalchemy
+pymysql
+python-multipart
+pydantic
+python-dotenv
+passlib[bcrypt]
+python-jose
