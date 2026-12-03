@@ -1,4 +1,6 @@
+
 import re
+import os
 import yt_dlp
 from datetime import datetime
 
@@ -34,10 +36,21 @@ def get_video_details(url):
         }
     }
 
+    cookies_text = os.getenv("YOUTUBE_COOKIES")
+
+    if cookies_text:
+        cookie_path = "/tmp/youtube_cookies.txt"
+
+        with open(cookie_path, "w", encoding="utf-8") as f:
+            f.write(cookies_text)
+
+        ydl_opts["cookiefile"] = cookie_path
+
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(url, download=False)
 
     publish_date = info.get("upload_date")
+
     if publish_date:
         publish_date = datetime.strptime(
             publish_date, "%Y%m%d"
@@ -45,7 +58,8 @@ def get_video_details(url):
     else:
         publish_date = "Unknown"
 
-    duration = info.get("duration", 0)
+    duration = info.get("duration") or 0
+
     hours = duration // 3600
     minutes = (duration % 3600) // 60
     seconds = duration % 60
@@ -61,7 +75,7 @@ def get_video_details(url):
         "author": info.get("uploader"),
         "length": duration,
         "thumbnail": info.get("thumbnail"),
-        "views": f"{info.get('view_count', 0):,}",
+        "views": f"{info.get('view_count') or 0:,}",
         "publish_date": publish_date,
         "video_id": extract_video_id(url),
     }
