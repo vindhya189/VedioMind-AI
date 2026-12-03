@@ -1,1 +1,13 @@
--r backend/requirements.txt
+fastapi
+uvicorn
+google-genai
+youtube-transcript-api
+yt-dlp
+sqlalchemy
+pymysql
+python-multipart
+pydantic
+python-dotenv
+passlib[bcrypt]
+python-jose
+reportlab
