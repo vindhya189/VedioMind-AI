@@ -21,25 +21,31 @@ def extract_video_id(url):
 def get_video_details(url):
     ydl_opts = {
         "quiet": True,
+        "no_warnings": True,
         "skip_download": True,
+        "extractor_retries": 3,
+        "retries": 3,
+        "socket_timeout": 30,
+        "cachedir": False,
+        "extractor_args": {
+            "youtube": {
+                "player_client": ["android", "web"]
+            }
+        }
     }
 
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(url, download=False)
 
-    # Publish Date
     publish_date = info.get("upload_date")
     if publish_date:
         publish_date = datetime.strptime(
-            publish_date,
-            "%Y%m%d"
+            publish_date, "%Y%m%d"
         ).strftime("%d-%m-%Y")
     else:
         publish_date = "Unknown"
 
-    # Duration
     duration = info.get("duration", 0)
-
     hours = duration // 3600
     minutes = (duration % 3600) // 60
     seconds = duration % 60
