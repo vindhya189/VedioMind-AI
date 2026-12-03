@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import Sidebar from "../components/dashboard/Sidebar";
 import Topbar from "../components/dashboard/Topbar";
+import API_BASE_URL from "../api";
+
 import {
   Search,
   Eye,
@@ -16,7 +18,7 @@ export default function Videos() {
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-  fetch("http://127.0.0.1:8000/videos")
+  fetch(`${API_BASE_URL}/videos`)
     .then((res) => res.json())
     .then((data) => {
       console.log(data);   // <-- Add this
@@ -31,7 +33,7 @@ export default function Videos() {
 
   const deleteVideo = async (id) => {
     try {
-      await fetch(`http://127.0.0.1:8000/videos/${id}`, {
+      await fetch(`${API_BASE_URL}/videos/${id}`, {
         method: "DELETE",
       });
 

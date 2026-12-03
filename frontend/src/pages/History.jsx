@@ -3,13 +3,14 @@ import Sidebar from "../components/dashboard/Sidebar";
 import Topbar from "../components/dashboard/Topbar";
 import HistoryCard from "../components/history/HistoryCard";
 import { Search } from "lucide-react";
+import API_BASE_URL from "../api";
 
 export default function History() {
   const [history, setHistory] = useState([]);
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/history")
+    fetch(`${API_BASE_URL}/history`)
       .then((res) => res.json())
       .then((data) => {
         // Backend response array ayithe

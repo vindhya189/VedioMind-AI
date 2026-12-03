@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import API_BASE_URL from "../api";
 
 import {
   PlayCircle,
@@ -22,7 +23,7 @@ export default function Analyze() {
     setLoading(true);
     setError("");
 
-    const response = await fetch("http://127.0.0.1:8000/analyze", {
+    const response = await fetch(`${API_BASE_URL}/analyze`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
