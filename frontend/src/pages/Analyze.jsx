@@ -19,6 +19,12 @@ export default function Analyze() {
   const [error, setError] = useState("");
   const navigate = useNavigate();
   const handleAnalyze = async () => {
+
+  if (!url.trim()) {
+    setError("Please enter a valid YouTube URL");
+    return;
+  }
+
   try {
     setLoading(true);
     setError("");
@@ -35,8 +41,13 @@ export default function Analyze() {
     });
 
     if (!response.ok) {
-      throw new Error("Failed to analyze video");
-    }
+  const errorText = await response.text();
+  console.error("API Error:", response.status, errorText);
+
+  throw new Error(
+    `API Error ${response.status}: ${errorText}`
+  );
+}
 
     const data = await response.json();
     if (!data.success) {
