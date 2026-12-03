@@ -1,0 +1,15 @@
+
+{
+  "name": "videomind-ai",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix frontend\" \"python -m uvicorn app:app --reload --app-dir backend\"",
+    "frontend": "npm run dev --prefix frontend",
+    "backend": "python -m uvicorn app:app --reload --app-dir backend",
+    "build": "npm run build --prefix frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
