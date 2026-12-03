@@ -2,7 +2,7 @@ fastapi
 uvicorn
 google-genai
 youtube-transcript-api
-yt-dlp
+yt-dlp[default]
 sqlalchemy
 pymysql
 python-multipart

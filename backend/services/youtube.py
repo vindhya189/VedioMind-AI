@@ -1,4 +1,3 @@
-
 import re
 import os
 import yt_dlp
@@ -22,19 +21,20 @@ def extract_video_id(url):
 
 def get_video_details(url):
     ydl_opts = {
-        "quiet": True,
-        "no_warnings": True,
-        "skip_download": True,
-        "extractor_retries": 3,
-        "retries": 3,
-        "socket_timeout": 30,
-        "cachedir": False,
-        "extractor_args": {
-            "youtube": {
-                "player_client": ["android", "web"]
-            }
+    "quiet": True,
+    "no_warnings": True,
+    "skip_download": True,
+    "extractor_retries": 3,
+    "retries": 3,
+    "socket_timeout": 30,
+    "cachedir": False,
+    "ignore_no_formats_error": True,
+    "extractor_args": {
+        "youtube": {
+            "player_client": ["web"]
         }
     }
+}
 
     cookies_text = os.getenv("YOUTUBE_COOKIES")
 
