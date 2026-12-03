@@ -7,4 +7,10 @@ BACKEND_DIR = os.path.abspath(
 
 sys.path.insert(0, BACKEND_DIR)
 
-from app import app
+from fastapi import FastAPI
+from starlette.middleware.wsgi import WSGIMiddleware
+from app import app as backend_app
+
+app = FastAPI()
+
+app.mount("/api", backend_app)

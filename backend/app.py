@@ -14,7 +14,10 @@ from services.youtube import get_video_details
 from services.transcript import get_transcript
 from ai.summarizer import generate_summary
 
-app = FastAPI(title="VideoMind AI API")
+app = FastAPI(
+    title="VideoMind AI API",
+    root_path="/api"
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -27,7 +30,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-Base.metadata.create_all(bind=engine)
 history = []
 videos =[]
 class VideoRequest(BaseModel):
